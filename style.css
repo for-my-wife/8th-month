@@ -766,3 +766,67 @@ p {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* OPENING PAGE VISIBILITY FIX */
+
+.opening {
+  display: none;
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 22px;
+  overflow: hidden;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      rgba(255, 249, 245, 0.35),
+      rgba(255, 249, 245, 0.35)
+    ),
+    url("assets/paper-texture.webp") center / cover no-repeat;
+}
+
+.opening.active {
+  display: flex !important;
+}
+
+.opening-blossom {
+  display: none !important;
+}
+
+.opening-content {
+  display: block !important;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 440px;
+  color: #665052;
+}
+
+.opening-title {
+  display: block;
+  color: #9d626e;
+  font-size: clamp(48px, 13vw, 72px);
+  line-height: 0.95;
+  margin: 20px 0;
+}
+
+.opening-description,
+.opening-date,
+.envelope-button {
+  position: relative;
+  z-index: 6;
+}
+
+.envelope-button img {
+  width: min(75%, 270px);
+  max-height: 230px;
+  object-fit: contain;
+}
+
+.opening-date {
+  color: #80616e;
+}
