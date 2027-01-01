@@ -33,11 +33,16 @@ body {
 
 button {
   font: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible {
   outline: 2px solid var(--deep-rose);
   outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 .screen {
@@ -46,11 +51,40 @@ button:focus-visible {
   width: 100%;
   min-height: 100svh;
   padding: 54px 20px 42px;
-  animation: pageEnter .45s ease both;
 }
 
 .screen.active {
   display: block;
+}
+
+.screen.entering {
+  animation: pageEnter .48s ease both;
+}
+
+.screen.leaving {
+  animation: pageLeave .2s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
 }
 
 .page-content {
@@ -61,9 +95,71 @@ button:focus-visible {
   margin: 0 auto;
 }
 
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* FLOATING PETALS */
+
+.petal-layer,
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -35px;
+  color: #d995a3;
+  opacity: .55;
+  font-size: 17px;
+  animation: petalFall linear forwards;
+  filter: drop-shadow(0 2px 3px rgba(150,90,105,.12));
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0,-30px,0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: .65;
+  }
+  50% {
+    transform: translate3d(35px,50vh,0) rotate(160deg);
+  }
+  90% {
+    opacity: .5;
+  }
+  100% {
+    transform: translate3d(-25px,110vh,0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+/* TOUCH SPARKLES */
+
+.touch-sparkle {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  color: #c99a9d;
+  font-size: 15px;
+  animation: sparklePop .75s ease-out forwards;
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.3) rotate(-20deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,-75%) scale(.5) rotate(35deg);
+  }
 }
 
 /* OPENING */
@@ -138,14 +234,61 @@ button:focus-visible {
   font-size: 11px;
   letter-spacing: 1px;
   cursor: pointer;
-  animation: floatEnvelope 3s ease-in-out infinite;
 }
 
-.envelope-button img {
+.envelope-art {
+  position: relative;
+  display: block;
   width: min(78%,290px);
+  transform-origin: center;
+  animation: envelopeFloat 3s ease-in-out infinite;
+  transition: transform .5s ease, opacity .5s ease;
+}
+
+.envelope-art img {
+  display: block;
+  width: 100%;
   max-height: 250px;
   object-fit: contain;
   filter: drop-shadow(0 12px 14px rgba(112,73,78,.15));
+}
+
+.envelope-glow {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: rgba(255,224,195,.4);
+  filter: blur(25px);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.envelope-button.opening-now .envelope-art {
+  animation: envelopeOpen .85s ease forwards;
+}
+
+.envelope-button.opening-now .envelope-glow {
+  opacity: 1;
+}
+
+.envelope-button.opening-now .envelope-hint {
+  opacity: 0;
+}
+
+.envelope-hint {
+  transition: opacity .3s ease;
+}
+
+@keyframes envelopeFloat {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+
+@keyframes envelopeOpen {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.08) rotate(-4deg); }
+  65% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(.82) translateY(-12px); opacity: .4; }
 }
 
 .opening-date {
@@ -154,11 +297,6 @@ button:focus-visible {
   font-family: "Cormorant Garamond",serif;
   font-size: 17px;
   letter-spacing: 2px;
-}
-
-@keyframes floatEnvelope {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
 }
 
 /* MUSIC */
@@ -185,6 +323,15 @@ button:focus-visible {
 
 .music-toggle.visible {
   display: flex;
+}
+
+.music-toggle.is-playing {
+  animation: musicPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(201,135,145,.15),var(--shadow); }
+  50% { box-shadow: 0 0 0 7px rgba(201,135,145,.10),var(--shadow); }
 }
 
 /* HOME */
@@ -242,6 +389,11 @@ button:focus-visible {
   color: var(--brown);
   box-shadow: var(--shadow);
   cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.chapter-card:active {
+  transform: scale(.97);
 }
 
 .chapter-number {
@@ -295,6 +447,25 @@ button:focus-visible {
   font-family: "Great Vibes",cursive;
   font-size: 24px;
   text-align: center;
+}
+
+.secret-heart {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 25px auto 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,250,245,.65);
+  color: rgba(157,98,110,.55);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform .3s ease, color .3s ease;
+}
+
+.secret-heart:active {
+  transform: scale(1.35);
+  color: var(--deep-rose);
 }
 
 /* CHAPTER HEADERS */
@@ -375,9 +546,7 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-/* MEMORY JAR
-   Use the complete artwork by itself.
-   Do not overlay another Polaroid or label. */
+/* MEMORY JAR */
 
 .jar-intro {
   max-width: 410px;
@@ -388,46 +557,101 @@ button:focus-visible {
   text-align: center;
 }
 
-.jar-artwork {
+.jar-button {
+  display: block;
+  position: relative;
   width: 100%;
   max-width: 410px;
-  margin: 12px auto 25px;
+  margin: 12px auto 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.jar-artwork img {
+.jar-button img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 12px rgba(100,67,72,.08));
+  transition: transform .3s ease, filter .3s ease;
 }
 
-.memory-list {
-  display: grid;
-  gap: 12px;
+.jar-button:active img {
+  transform: scale(.96) rotate(-2deg);
+  filter: drop-shadow(0 10px 17px rgba(180,110,130,.25));
 }
 
-.memory-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 17px 16px;
-  border: 1px solid rgba(180,135,119,.2);
-  border-radius: 4px 14px;
-  background: rgba(255,250,245,.95);
-  box-shadow: 0 5px 15px rgba(110,75,78,.06);
+.jar-tap-hint {
+  display: block;
+  margin: 0 auto;
+  color: var(--deep-rose);
+  font-family: "Great Vibes",cursive;
+  font-size: 23px;
 }
 
-.memory-note span {
+.jar-button.shaking img {
+  animation: jarShake .55s ease;
+}
+
+@keyframes jarShake {
+  0%,100% { transform: rotate(0); }
+  15% { transform: rotate(-4deg); }
+  30% { transform: rotate(4deg); }
+  45% { transform: rotate(-3deg); }
+  60% { transform: rotate(3deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+.memory-reveal {
+  position: relative;
+  max-width: 410px;
+  min-height: 135px;
+  margin: 16px auto 22px;
+  padding: 20px 22px;
+  border: 1px solid rgba(180,135,119,.28);
+  border-radius: 5px 18px;
+  background: rgba(255,250,245,.96);
+  box-shadow: var(--shadow);
+  text-align: center;
+  opacity: .65;
+  transform: translateY(5px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.memory-reveal.has-memory {
+  opacity: 1;
+  transform: translateY(0);
+  animation: memoryAppear .5s ease both;
+}
+
+@keyframes memoryAppear {
+  0% { transform: translateY(12px) scale(.97); opacity: .4; }
+  70% { transform: translateY(-3px) scale(1.01); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.memory-reveal-heart {
+  display: block;
+  margin-bottom: 7px;
   color: var(--rose);
-  font-size: 17px;
+  font-size: 20px;
 }
 
-.memory-note p {
-  margin: 0;
+.memory-reveal p {
+  margin: 0 auto 10px;
   color: var(--brown);
-  font-size: 11px;
-  line-height: 1.8;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.memory-reveal-caption {
+  color: var(--deep-rose);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .memory-ending {
@@ -440,23 +664,67 @@ button:focus-visible {
   text-align: center;
 }
 
-/* WISHES
-   Text stays within the central blank parchment.
-   Bow and blossom areas remain clear. */
+/* WISH CARDS */
+
+.wish-instruction {
+  color: var(--deep-rose) !important;
+  font-family: "Great Vibes",cursive;
+  font-size: 21px !important;
+}
 
 .wishes-grid {
   display: grid;
   gap: 22px;
+  perspective: 1000px;
 }
 
 .wish-card {
+  display: block;
   position: relative;
+  width: 100%;
+  min-height: 245px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.wish-card-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 245px;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.2,.75,.25,1);
+}
+
+.wish-card.is-open .wish-card-inner {
+  transform: rotateY(180deg);
+}
+
+.wish-front,
+.wish-back {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 245px;
-  padding: 65px 54px 48px;
+  padding: 58px 54px 45px;
   background: url("assets/wish-card.webp") center / 100% 100% no-repeat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.wish-front {
+  align-items: center;
+  text-align: center;
+}
+
+.wish-back {
+  transform: rotateY(180deg);
+  align-items: flex-start;
 }
 
 .wish-number {
@@ -466,16 +734,28 @@ button:focus-visible {
   font-size: 13px;
 }
 
-.wish-card h3 {
-  margin: 0 0 10px;
+.wish-front-title {
+  color: var(--deep-rose);
+  font-family: "Cormorant Garamond",serif;
+  font-size: 26px;
+}
+
+.wish-front-hint {
+  margin-top: 13px;
+  color: var(--mauve);
+  font-family: "Great Vibes",cursive;
+  font-size: 20px;
+}
+
+.wish-back strong {
+  margin-bottom: 10px;
   color: var(--deep-rose);
   font-family: "Cormorant Garamond",serif;
   font-size: 23px;
   line-height: 1.08;
 }
 
-.wish-card p {
-  margin: 0;
+.wish-back > span:last-child {
   color: var(--brown);
   font-size: 10.5px;
   line-height: 1.65;
@@ -497,23 +777,94 @@ button:focus-visible {
   cursor: pointer;
 }
 
-/* LETTER */
+/* LETTER REVEAL */
+
+.letter-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 25px auto 30px;
+  padding: 25px 18px;
+  border: 1px solid rgba(199,161,107,.35);
+  background: rgba(255,250,245,.88);
+  text-align: center;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.letter-intro > p {
+  margin: 0;
+  color: var(--mauve);
+  font-family: "Cormorant Garamond",serif;
+  font-size: 20px;
+}
+
+.unseal-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--deep-rose);
+  font-family: "Great Vibes",cursive;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.unseal-button img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(105,69,73,.16));
+  transition: transform .4s ease;
+}
+
+.unseal-button:active img {
+  transform: scale(.9) rotate(-8deg);
+}
+
+.letter-intro.dismissed {
+  opacity: 0;
+  transform: translateY(-15px) scale(.96);
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  height: 0;
+  overflow: hidden;
+}
 
 .letter-paper {
+  display: none;
   padding: 28px 23px;
   border: 1px solid rgba(199,161,107,.4);
   background:
     linear-gradient(rgba(255,250,243,.93),rgba(255,250,243,.93)),
     url("assets/paper-texture.webp") center / cover;
   box-shadow: 0 12px 30px rgba(105,69,73,.1);
+  transform-origin: top center;
 }
 
-.letter-seal {
+.letter-paper.revealed {
   display: block;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 20px;
-  object-fit: contain;
+  animation: letterUnfold .9s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-12deg) translateY(-20px) scale(.97);
+    clip-path: inset(0 0 95% 0);
+  }
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    transform: perspective(900px) rotateX(0) translateY(0) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .letter-paper p {
@@ -616,6 +967,90 @@ button:focus-visible {
   cursor: pointer;
 }
 
+/* SECRET MESSAGE */
+
+.secret-overlay {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(69,45,52,.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s ease, visibility .35s ease;
+  backdrop-filter: blur(5px);
+}
+
+.secret-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.secret-card {
+  position: relative;
+  width: min(100%,380px);
+  padding: 35px 25px 30px;
+  border: 1px solid rgba(199,161,107,.55);
+  background:
+    linear-gradient(rgba(255,250,243,.94),rgba(255,250,243,.94)),
+    url("assets/paper-texture.webp") center / cover;
+  box-shadow: 0 20px 55px rgba(45,25,32,.2);
+  text-align: center;
+  transform: translateY(20px) scale(.95);
+  transition: transform .4s cubic-bezier(.2,.75,.25,1);
+}
+
+.secret-overlay.visible .secret-card {
+  transform: translateY(0) scale(1);
+}
+
+.secret-card > img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.secret-card h2 {
+  margin: 12px 0;
+  color: var(--deep-rose);
+  font-family: "Great Vibes",cursive;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.secret-card > p:not(.eyebrow) {
+  color: var(--brown);
+  font-family: "Cormorant Garamond",serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.secret-signature {
+  display: block;
+  margin-top: 20px;
+  color: var(--deep-rose);
+  font-family: "Great Vibes",cursive;
+  font-size: 27px;
+}
+
+.secret-close {
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  background: transparent;
+  color: var(--deep-rose);
+  font-size: 27px;
+  cursor: pointer;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 400px) {
@@ -637,16 +1072,21 @@ button:focus-visible {
     font-size: 10.5px;
   }
 
-  .wish-card {
+  .wish-card,
+  .wish-card-inner {
     min-height: 230px;
+  }
+
+  .wish-front,
+  .wish-back {
     padding: 58px 43px 40px;
   }
 
-  .wish-card h3 {
+  .wish-back strong {
     font-size: 21px;
   }
 
-  .wish-card p {
+  .wish-back > span:last-child {
     font-size: 10px;
   }
 
@@ -665,7 +1105,4 @@ button:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+    animation-iteration-count: 1 !important
