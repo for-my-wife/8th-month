@@ -2,21 +2,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8e9e9" />
-  <meta name="description" content="A little digital scrapbook celebrating eight months of us. Happy 8th monthsary, mommy. ♡" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9e9">
+  <meta name="description" content="Eight months of us. A little digital scrapbook for mommy.">
   <title>Eight Months of Us ♡</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
   <audio id="backgroundMusic" src="bgm.mp3" loop preload="auto"></audio>
 
-  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+  <button class="music-toggle" id="musicToggle" aria-label="Play background music">
     <span id="musicIcon">♫</span>
   </button>
 
@@ -24,49 +28,60 @@
 
     <!-- OPENING -->
     <section class="screen opening active" id="opening">
-      <div class="opening-decoration opening-flower"></div>
+
+      <img class="opening-blossom" src="assets/blossom-corner.webp" alt="">
 
       <div class="opening-content">
         <p class="eyebrow">a little something for you</p>
 
         <h1 class="opening-title">
-          eight months<br />
+          eight months
           <span>of us.</span>
         </h1>
 
         <p class="opening-description">
           A little collection of the things that made December special.
-          <br />
+          <br>
           For you, mommy. ♡
         </p>
 
         <button class="envelope-button" id="openEnvelope">
-          <img src="assets/envelope.webp" alt="A decorated anniversary envelope" />
-          <span class="envelope-hint">tap to open ♡</span>
+          <img src="assets/envelope.webp" alt="A decorated envelope">
+          <span>tap to open ♡</span>
         </button>
 
         <p class="opening-date">January 2, 2027</p>
       </div>
+
     </section>
 
     <!-- HOME -->
     <section class="screen home" id="home">
+
       <div class="page-content">
+
         <header class="home-header">
           <p class="eyebrow">our little scrapbook</p>
+
           <h2>eight months <em>with you.</em></h2>
+
           <div class="small-divider">♡</div>
+
           <p class="intro-text">
             Hi, mommy. This little scrapbook is for us.
             Especially for all the little things that happened throughout December.
-            <br /><br />
+
+            <br><br>
+
             Hindi man lahat ng moments natin kayang ilagay sa isang page,
             I wanted to keep some of them here.
+
             I hope you enjoy every page. Every word here was written with you in mind.
           </p>
         </header>
 
         <div class="chapter-list">
+
           <button class="chapter-card" data-target="reasons">
             <span class="chapter-number">01</span>
             <span class="chapter-info">
@@ -102,16 +117,28 @@
             </span>
             <span class="chapter-arrow">↗</span>
           </button>
+
+        </div>
+
+        <div class="home-decoration">
+          <img src="assets/heart-seal.webp" alt="">
         </div>
 
         <p class="home-footer">take your time, mommy. ♡</p>
+
       </div>
     </section>
 
     <!-- REASONS -->
     <section class="screen reasons" id="reasons">
+
       <div class="page-content">
-        <button class="back-button" data-target="home">← back to our scrapbook</button>
+
+        <img class="page-blossom" src="assets/blossom-corner.webp" alt="">
+
+        <button class="back-button" data-target="home">
+          ← back to our scrapbook
+        </button>
 
         <header class="section-header">
           <p class="eyebrow">chapter one</p>
@@ -172,15 +199,22 @@
         </div>
 
         <button class="next-chapter" data-target="memories">
-          next chapter <span>♡</span>
+          next chapter ♡
         </button>
+
       </div>
     </section>
 
     <!-- MEMORY JAR -->
     <section class="screen memories" id="memories">
+
       <div class="page-content">
-        <button class="back-button" data-target="home">← back to our scrapbook</button>
+
+        <img class="page-blossom" src="assets/blossom-corner.webp" alt="">
+
+        <button class="back-button" data-target="home">
+          ← back to our scrapbook
+        </button>
 
         <header class="section-header">
           <p class="eyebrow">chapter two</p>
@@ -188,17 +222,32 @@
           <p>the little things I'll keep.</p>
         </header>
 
-        <div class="jar-intro">
+        <p class="jar-intro">
           December wasn't only about special moments.
           It was also about the little routines that slowly became part of us.
-        </div>
+        </p>
 
-        <div class="jar-illustration">
-          <img src="assets/memory-jar.webp" alt="A decorated jar filled with little memories" />
+        <div class="polaroid-memory">
+
+          <img
+            class="polaroid-frame"
+            src="assets/polaroid-frame.webp"
+            alt=""
+          >
+
+          <div class="jar-illustration">
+            <img
+              src="assets/memory-jar.webp"
+              alt="A jar filled with little memories"
+            >
+          </div>
+
           <span class="jar-label">our little moments ♡</span>
+
         </div>
 
         <div class="memory-list">
+
           <article class="memory-note">
             <span>♡</span>
             <p>Waking up and looking for each other's messages.</p>
@@ -233,6 +282,7 @@
             <span>♡</span>
             <p>Having difficult conversations and choosing to work things out.</p>
           </article>
+
         </div>
 
         <p class="memory-ending">
@@ -240,15 +290,22 @@
         </p>
 
         <button class="next-chapter" data-target="wishes">
-          next chapter <span>♡</span>
+          next chapter ♡
         </button>
+
       </div>
     </section>
 
     <!-- WISHES -->
     <section class="screen wishes" id="wishes">
+
       <div class="page-content">
-        <button class="back-button" data-target="home">← back to our scrapbook</button>
+
+        <img class="page-blossom" src="assets/blossom-corner.webp" alt="">
+
+        <button class="back-button" data-target="home">
+          ← back to our scrapbook
+        </button>
 
         <header class="section-header">
           <p class="eyebrow">chapter three</p>
@@ -309,15 +366,22 @@
         </div>
 
         <button class="next-chapter" data-target="letter">
-          the final chapter <span>♡</span>
+          the final chapter ♡
         </button>
+
       </div>
     </section>
 
     <!-- LETTER -->
     <section class="screen letter" id="letter">
+
       <div class="page-content">
-        <button class="back-button" data-target="home">← back to our scrapbook</button>
+
+        <img class="page-blossom" src="assets/blossom-corner.webp" alt="">
+
+        <button class="back-button" data-target="home">
+          ← back to our scrapbook
+        </button>
 
         <header class="section-header">
           <p class="eyebrow">the final chapter</p>
@@ -325,7 +389,10 @@
         </header>
 
         <article class="letter-paper">
-          <div class="letter-decoration">♡</div>
+
+          <div class="letter-seal">
+            <img src="assets/heart-seal.webp" alt="Heart wax seal">
+          </div>
 
           <p class="letter-greeting">my dearest mommy,</p>
 
@@ -364,28 +431,42 @@
           <p><strong>I love you, mommy. More than yesterday, and still growing.</strong></p>
 
           <div class="letter-signoff">
-            always,<br />
+            always,<br>
             <span>warren ♡</span>
           </div>
+
         </article>
 
         <div class="closing-message">
-          <img src="assets/pink-ribbon.webp" alt="" />
+
+          <img src="assets/pink-ribbon.webp" alt="Pink ribbon decoration">
+
           <p class="closing-small">eight months, and still growing.</p>
-          <h2>Happy 8th<br /><em>Monthsary.</em></h2>
+
+          <h2>
+            Happy 8th<br>
+            <em>Monthsary.</em>
+          </h2>
+
           <p>December gave us more little things to remember.</p>
           <p>And there's still so much of our story waiting ahead.</p>
+
           <p class="closing-signature">always, warren. ♡</p>
+
+          <img class="closing-seal" src="assets/heart-seal.webp" alt="Heart seal">
+
         </div>
 
         <button class="restart-button" id="restartButton">
           revisit our little scrapbook ♡
         </button>
+
       </div>
     </section>
 
   </main>
 
   <script src="script.js"></script>
+
 </body>
 </html>
