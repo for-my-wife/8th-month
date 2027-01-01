@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8e9e9">
+  <meta name="description" content="Eight months of us. A little digital scrapbook for mommy.">
   <title>Eight Months of Us ♡</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,22 +22,32 @@
     <span id="musicIcon">♫</span>
   </button>
 
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
   <main>
 
     <!-- OPENING -->
     <section class="screen opening active" id="opening">
       <div class="opening-content">
         <p class="eyebrow">a little something for you</p>
-        <h1 class="opening-title">eight months <span>of us.</span></h1>
+
+        <h1 class="opening-title">
+          eight months
+          <span>of us.</span>
+        </h1>
 
         <p class="opening-description">
           A little collection of the things that made December special.
           <br>For you, mommy. ♡
         </p>
 
-        <button class="envelope-button" id="openEnvelope">
-          <img src="assets/envelope.webp" alt="A decorated envelope">
-          <span>tap to open ♡</span>
+        <button class="envelope-button" id="openEnvelope" aria-label="Open the anniversary envelope">
+          <span class="envelope-art">
+            <img src="assets/envelope.webp" alt="A decorated anniversary envelope">
+            <span class="envelope-glow"></span>
+          </span>
+          <span class="envelope-hint">tap to open ♡</span>
         </button>
 
         <p class="opening-date">January 2, 2027</p>
@@ -102,7 +113,12 @@
         <div class="home-decoration">
           <img src="assets/heart-seal.webp" alt="">
         </div>
+
         <p class="home-footer">take your time, mommy. ♡</p>
+
+        <button class="secret-heart" id="secretHeart" aria-label="A little secret">
+          ♡
+        </button>
       </div>
     </section>
 
@@ -191,18 +207,15 @@
           It was also about the little routines that slowly became part of us.
         </p>
 
-        <figure class="jar-artwork">
+        <button class="jar-button" id="drawMemory" aria-label="Tap the jar to pick a memory">
           <img src="assets/memory-jar.webp" alt="Our decorated memory jar">
-        </figure>
+          <span class="jar-tap-hint">tap the jar to pick a memory ♡</span>
+        </button>
 
-        <div class="memory-list">
-          <article class="memory-note"><span>♡</span><p>Waking up and looking for each other's messages.</p></article>
-          <article class="memory-note"><span>♡</span><p>Reminding each other to eat and stay safe.</p></article>
-          <article class="memory-note"><span>♡</span><p>Wanting to eat at the same time.</p></article>
-          <article class="memory-note"><span>♡</span><p>Being each other's company even from afar.</p></article>
-          <article class="memory-note"><span>♡</span><p>Knowing when the other isn't feeling okay.</p></article>
-          <article class="memory-note"><span>♡</span><p>Finding silly ways to make each other smile.</p></article>
-          <article class="memory-note"><span>♡</span><p>Having difficult conversations and choosing to work things out.</p></article>
+        <div class="memory-reveal" id="memoryReveal" aria-live="polite">
+          <span class="memory-reveal-heart">♡</span>
+          <p id="memoryText">A little memory is waiting inside.</p>
+          <span class="memory-reveal-caption">a little piece of december</span>
         </div>
 
         <p class="memory-ending">
@@ -224,56 +237,131 @@
           <p class="eyebrow">chapter three</p>
           <h2>eight little <em>wishes.</em></h2>
           <p>Eight things I hope we'll experience together.</p>
+          <p class="wish-instruction">Tap each card to unfold your wish. ♡</p>
         </header>
 
         <div class="wishes-grid">
-          <article class="wish-card">
-            <span class="wish-number">01</span>
-            <h3>to finally be beside you</h3>
-            <p>I hope someday, hindi na lang tayo nag-iimagine ng hugs and kisses. I want to hold you close and experience the comfort of finally being together in the same place.</p>
-          </article>
 
-          <article class="wish-card">
-            <span class="wish-number">02</span>
-            <h3>to share our everyday routines</h3>
-            <p>I want the ordinary things with you, too. Eating together, getting ready, doing little chores, and having you beside me even when there's nothing special happening.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">01</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">01</span>
+                <strong>to finally be beside you</strong>
+                <span>I hope someday, hindi na lang tayo nag-iimagine ng hugs and kisses. I want to hold you close and experience the comfort of finally being together in the same place.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">03</span>
-            <h3>more mornings together</h3>
-            <p>I hope we get to wake up beside each other someday. No more relying only on good morning messages—just the simple happiness of starting the day together.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">02</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">02</span>
+                <strong>to share our everyday routines</strong>
+                <span>I want the ordinary things with you, too. Eating together, getting ready, doing little chores, and having you beside me even when there's nothing special happening.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">04</span>
-            <h3>more silly traditions</h3>
-            <p>Let's keep creating our own little habits. Baka may mas marami pa tayong maging funny routines na tayo lang ang nakakaintindi. I hope we never lose that playful side of us.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">03</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">03</span>
+                <strong>more mornings together</strong>
+                <span>I hope we get to wake up beside each other someday. No more relying only on good morning messages—just the simple happiness of starting the day together.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">05</span>
-            <h3>to be there for your dreams</h3>
-            <p>I hope I get to witness you achieve the things you've been working hard for. I want to celebrate your wins, big or small, and remind you how much you deserve to be proud of yourself.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">04</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">04</span>
+                <strong>more silly traditions</strong>
+                <span>Let's keep creating our own little habits. Baka may mas marami pa tayong maging funny routines na tayo lang ang nakakaintindi. I hope we never lose that playful side of us.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">06</span>
-            <h3>more adventures together</h3>
-            <p>I want us to explore new places, try new things, and experience things we've only talked about so far. So many stories are still waiting for us.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">05</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">05</span>
+                <strong>to be there for your dreams</strong>
+                <span>I hope I get to witness you achieve the things you've been working hard for. I want to celebrate your wins, big or small, and remind you how much you deserve to be proud of yourself.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">07</span>
-            <h3>to handle difficult days better</h3>
-            <p>We won't always agree, but I hope we continue learning how to work through disagreements with patience. Sana, whatever happens, we never forget to treat each other with care and respect.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">06</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">06</span>
+                <strong>more adventures together</strong>
+                <span>I want us to explore new places, try new things, and experience things we've only talked about so far. So many stories are still waiting for us.</span>
+              </span>
+            </span>
+          </button>
 
-          <article class="wish-card">
-            <span class="wish-number">08</span>
-            <h3>many more months with you</h3>
-            <p>I hope this is only one of many milestones we'll celebrate. More memories, more laughter, more discoveries, and more reasons to be grateful that we have each other.</p>
-          </article>
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">07</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">07</span>
+                <strong>to handle difficult days better</strong>
+                <span>We won't always agree, but I hope we continue learning how to work through disagreements with patience. Sana, whatever happens, we never forget to treat each other with care and respect.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-expanded="false">
+            <span class="wish-card-inner">
+              <span class="wish-front">
+                <span class="wish-number">08</span>
+                <span class="wish-front-title">a wish for us</span>
+                <span class="wish-front-hint">tap to unfold ♡</span>
+              </span>
+              <span class="wish-back">
+                <span class="wish-number">08</span>
+                <strong>many more months with you</strong>
+                <span>I hope this is only one of many milestones we'll celebrate. More memories, more laughter, more discoveries, and more reasons to be grateful that we have each other.</span>
+              </span>
+            </span>
+          </button>
+
         </div>
 
         <button class="next-chapter" data-target="letter">the final chapter ♡</button>
@@ -290,11 +378,18 @@
         <header class="section-header">
           <p class="eyebrow">the final chapter</p>
           <h2>a letter for <em>month eight.</em></h2>
+          <p>One last thing I want you to read.</p>
         </header>
 
-        <article class="letter-paper">
-          <img class="letter-seal" src="assets/heart-seal.webp" alt="Heart wax seal">
+        <div class="letter-intro" id="letterIntro">
+          <p>There's something I wrote just for you.</p>
+          <button class="unseal-button" id="unsealLetter">
+            <img src="assets/heart-seal.webp" alt="Heart-shaped wax seal">
+            <span>tap to unseal your letter ♡</span>
+          </button>
+        </div>
 
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
           <p class="letter-greeting">my dearest mommy,</p>
 
           <p>Happy 8th monthsary to us. ♡</p>
@@ -313,50 +408,4 @@
 
           <p>I'm glad we made up. I'm glad we didn't allow one difficult moment to erase all the good things we've shared. And after everything, I feel like we came back with a deeper appreciation for what we have.</p>
 
-          <p>I know we'll still have days when we don't understand each other right away. But I hope we keep learning how to handle those moments. I want us to remember that we don't have to be against each other just because we're having a hard time. We can take a breath, listen, and figure things out together.</p>
-
-          <p>You're also someone I look forward to after a tiring day at work. Sa'yo ako nagpapahinga, mommy. Sometimes, just talking to you makes the day feel lighter. And when you're not okay, I try to make way for you, to find something that might help your mood, or simply remind you that I'm here. You do the same for me. We have our own little ways of making each other's days better.</p>
-
-          <p>And there's something else I want to experience with you. I want to feel your hugs and kisses, and I know you want that, too. Gusto kitang makatabi. I want to hold you close, spend an ordinary day beside you, and experience all those little things we've been talking about. I look forward to the day when we won't have to imagine what it feels like to be together in the same place.</p>
-
-          <p>Eight months, mommy. And I'm still happy with you. I don't feel like my love has faded even a little. Hindi siya nabawasan. It keeps growing as we learn more about each other, as we share more of our days, and as we discover new parts of this relationship.</p>
-
-          <p>Thank you for taking care of me in your own ways. Thank you for the reminders, the laughter, the company, and even the little kulit moments. Thank you for being someone I can look forward to, especially after a long day. And thank you for choosing to work things out with me when things weren't easy.</p>
-
-          <p>I don't want to remember December only because of the difficult moments or the big things that happened. I want to remember the ordinary days, too. The good mornings, the meal reminders, the silly routines, and the feeling that even from a distance, we still have each other.</p>
-
-          <p>Happy 8th monthsary, mommy.</p>
-
-          <p>Here's to the love we've built, the little things we've shared, and all the moments we haven't experienced yet. I hope we continue to grow, not just in the number of months, but in the way we love and care for each other.</p>
-
-          <p><strong>I love you, mommy. More than yesterday, and still growing.</strong></p>
-
-          <div class="letter-signoff">
-            always,<br><span>warren ♡</span>
-          </div>
-        </article>
-
-        <div class="closing-message">
-          <img class="closing-ribbon" src="assets/pink-ribbon.webp" alt="Pink ribbon">
-
-          <p class="closing-small">eight months, and still growing.</p>
-          <h2>Happy 8th<br><em>Monthsary.</em></h2>
-
-          <p>December gave us more little things to remember.</p>
-          <p>And there's still so much of our story waiting ahead.</p>
-
-          <p class="closing-signature">always, warren. ♡</p>
-          <img class="closing-seal" src="assets/heart-seal.webp" alt="">
-        </div>
-
-        <button class="restart-button" id="restartButton">
-          revisit our little scrapbook ♡
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+          <p>I know we'll still have days when we don't understand each other right away. But I hope we keep learning how to handle those moments. I want us to remember that we don't have to be against each other just because we're having a hard time. We can take a breath, listen, and figure thin
