@@ -2,12 +2,22 @@
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
+
 const openEnvelope = document.getElementById("openEnvelope");
 const restartButton = document.getElementById("restartButton");
 
 const screens = document.querySelectorAll(".screen");
 
 let musicPlaying = false;
+
+function updateMusicButton() {
+  musicIcon.textContent = musicPlaying ? "♫" : "♪";
+
+  musicToggle.setAttribute(
+    "aria-label",
+    musicPlaying ? "Pause background music" : "Play background music"
+  );
+}
 
 function showScreen(screenId) {
   const target = document.getElementById(screenId);
@@ -20,17 +30,18 @@ function showScreen(screenId) {
 
   target.classList.add("active");
 
+  musicToggle.classList.toggle("visible", screenId !== "opening");
+
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-
-  musicToggle.classList.toggle("visible", screenId !== "opening");
 }
 
 async function startMusic() {
   try {
     music.volume = 0.25;
+
     await music.play();
 
     musicPlaying = true;
@@ -38,32 +49,21 @@ async function startMusic() {
   } catch (error) {
     musicPlaying = false;
     updateMusicButton();
+
     console.warn("Music could not start:", error);
   }
 }
 
-function updateMusicButton() {
-  musicIcon.textContent = musicPlaying ? "♫" : "♪";
-
-  musicToggle.setAttribute(
-    "aria-label",
-    musicPlaying ? "Pause background music" : "Play background music"
-  );
-
-  musicToggle.classList.toggle("is-playing", musicPlaying);
-}
-
 // OPEN ENVELOPE
 openEnvelope.addEventListener("click", async () => {
-  await startMusic();
   showScreen("home");
+  await startMusic();
 });
 
 // CHAPTER NAVIGATION
 document.querySelectorAll("[data-target]").forEach((button) => {
   button.addEventListener("click", () => {
-    const target = button.dataset.target;
-    showScreen(target);
+    showScreen(button.dataset.target);
   });
 });
 
@@ -84,7 +84,7 @@ restartButton.addEventListener("click", () => {
   showScreen("opening");
 });
 
-// KEEP MUSIC STATE IN SYNC
+// KEEP MUSIC STATE SYNCHRONIZED
 music.addEventListener("play", () => {
   musicPlaying = true;
   updateMusicButton();
