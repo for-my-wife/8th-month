@@ -1105,9 +1105,16 @@ button:disabled {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important
+    animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
   }
 }
-
   
+.letter-seal {
+  display: block;
+  width: 76px;
+  height: 76px;
+  max-width: 76px;
+  object-fit: contain;
+  margin: 0 auto 22px;
+}
