@@ -1,2 +1,7 @@
-# 8th-month
-A little digital scrapbook celebrating eight months of us — filled with memories, wishes, and love. ♡
+# ♡ 8th Month
+
+eight months, countless little moments, and a story that's still being written.
+
+january 2, 2027
+
+always, warren. ♡
