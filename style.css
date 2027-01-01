@@ -2,13 +2,12 @@
 :root {
   --ivory: #fff9f3;
   --cream: #f8eee7;
-  --blush: #f3dadd;
   --rose: #c98791;
   --deep-rose: #9d626e;
   --mauve: #80616e;
   --brown: #665052;
   --gold: #c7a16b;
-  --shadow: 0 12px 35px rgba(120, 76, 82, 0.12);
+  --shadow: 0 10px 28px rgba(120,76,82,.10);
 }
 
 * {
@@ -27,7 +26,7 @@ body {
   color: var(--brown);
   font-family: "DM Sans", sans-serif;
   background:
-    linear-gradient(rgba(255,248,244,.55), rgba(255,248,244,.7)),
+    linear-gradient(rgba(255,248,244,.48),rgba(255,248,244,.48)),
     url("assets/paper-texture.webp") center top / cover fixed;
   overflow-x: hidden;
 }
@@ -41,18 +40,13 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-#app {
-  min-height: 100vh;
-}
-
 .screen {
   display: none;
   position: relative;
-  isolation: isolate;
   width: 100%;
   min-height: 100svh;
-  padding: 54px 20px 40px;
-  animation: pageEnter .55s ease both;
+  padding: 54px 20px 42px;
+  animation: pageEnter .45s ease both;
 }
 
 .screen.active {
@@ -68,43 +62,23 @@ button:focus-visible {
 }
 
 @keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--deep-rose);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1, h2, h3 {
-  font-family: "Cormorant Garamond", serif;
-}
-
-p {
-  overflow-wrap: break-word;
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* OPENING */
 
 .opening {
-  min-height: 100svh;
   display: none;
+  min-height: 100svh;
   align-items: center;
   justify-content: center;
-  padding: 36px 22px;
+  padding: 35px 22px;
   text-align: center;
   overflow: hidden;
+  background:
+    linear-gradient(rgba(255,249,245,.35),rgba(255,249,245,.35)),
+    url("assets/paper-texture.webp") center / cover no-repeat;
 }
 
 .opening.active {
@@ -118,34 +92,34 @@ p {
   max-width: 440px;
 }
 
-.opening-blossom {
-  position: absolute;
-  top: -25px;
-  left: -35px;
-  width: 180px;
-  opacity: .7;
-  pointer-events: none;
+.eyebrow {
+  margin: 0;
+  color: var(--deep-rose);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .opening-title {
-  margin: 18px 0 12px;
+  margin: 20px 0;
   color: var(--deep-rose);
-  font-size: clamp(54px, 15vw, 80px);
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(48px,13vw,72px);
   font-weight: 500;
-  line-height: .85;
-  letter-spacing: -2px;
+  line-height: .95;
 }
 
 .opening-title span {
   display: block;
-  font-family: "Great Vibes", cursive;
-  font-size: 1.12em;
+  font-family: "Great Vibes",cursive;
+  font-size: 1.25em;
   font-weight: 400;
 }
 
 .opening-description {
-  max-width: 280px;
-  margin: 22px auto 25px;
+  max-width: 290px;
+  margin: 22px auto;
   color: var(--mauve);
   font-size: 12px;
   line-height: 1.9;
@@ -155,42 +129,36 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--deep-rose);
   font-size: 11px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   cursor: pointer;
-  animation: envelopeFloat 3s ease-in-out infinite;
+  animation: floatEnvelope 3s ease-in-out infinite;
 }
 
 .envelope-button img {
-  display: block;
-  width: min(78%, 300px);
-  max-height: 270px;
+  width: min(78%,290px);
+  max-height: 250px;
   object-fit: contain;
-  filter: drop-shadow(0 14px 15px rgba(112,73,78,.15));
-  transition: transform .3s ease;
-}
-
-.envelope-button:active img {
-  transform: scale(.96);
+  filter: drop-shadow(0 12px 14px rgba(112,73,78,.15));
 }
 
 .opening-date {
-  margin-top: 28px;
+  margin-top: 25px;
   color: var(--mauve);
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond",serif;
   font-size: 17px;
   letter-spacing: 2px;
 }
 
-@keyframes envelopeFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes floatEnvelope {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 /* MUSIC */
@@ -207,7 +175,7 @@ p {
   justify-content: center;
   border: 1px solid rgba(180,124,135,.3);
   border-radius: 50%;
-  background: rgba(255,250,246,.92);
+  background: rgba(255,250,246,.94);
   color: var(--deep-rose);
   font-size: 20px;
   box-shadow: var(--shadow);
@@ -230,26 +198,26 @@ p {
 .section-header h2 {
   margin: 14px 0 8px;
   color: var(--deep-rose);
-  font-size: clamp(39px, 10vw, 54px);
+  font-family: "Cormorant Garamond",serif;
+  font-size: clamp(39px,10vw,54px);
   font-weight: 500;
   line-height: 1;
 }
 
 .home-header h2 em,
 .section-header h2 em {
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-weight: 400;
 }
 
 .small-divider {
   margin: 14px 0;
   color: var(--gold);
-  font-size: 17px;
 }
 
 .intro-text {
   max-width: 420px;
-  margin: 0 auto;
+  margin: auto;
   color: var(--mauve);
   font-size: 12px;
   line-height: 2;
@@ -268,17 +236,12 @@ p {
   min-height: 83px;
   padding: 14px 16px;
   text-align: left;
-  color: var(--brown);
   border: 1px solid rgba(187,137,143,.2);
   border-radius: 5px 17px;
-  background: rgba(255,250,245,.91);
+  background: rgba(255,250,245,.94);
+  color: var(--brown);
   box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform .25s ease;
-}
-
-.chapter-card:active {
-  transform: scale(.98);
 }
 
 .chapter-number {
@@ -290,8 +253,7 @@ p {
   border: 1px solid rgba(199,161,107,.55);
   border-radius: 50%;
   color: var(--deep-rose);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
+  font-family: "Cormorant Garamond",serif;
 }
 
 .chapter-info {
@@ -303,9 +265,8 @@ p {
 
 .chapter-info strong {
   color: var(--deep-rose);
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond",serif;
   font-size: 21px;
-  font-weight: 600;
 }
 
 .chapter-info small {
@@ -324,32 +285,29 @@ p {
 }
 
 .home-decoration img {
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
-  opacity: .85;
 }
 
 .home-footer {
-  padding: 12px 0;
   color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-size: 24px;
   text-align: center;
 }
 
-/* CHAPTER DECORATIONS */
+/* CHAPTER HEADERS */
 
 .page-blossom {
   position: absolute;
   z-index: -1;
-  top: 35px;
-  right: -30px;
-  width: 145px;
-  max-height: 180px;
+  top: 0;
+  right: -25px;
+  width: 105px;
+  height: 130px;
   object-fit: contain;
-  object-position: top right;
-  opacity: .7;
+  opacity: .35;
   pointer-events: none;
 }
 
@@ -364,13 +322,12 @@ p {
 }
 
 .section-header {
-  position: relative;
   margin: 28px 0;
   text-align: center;
 }
 
 .section-header h2 {
-  font-size: clamp(40px, 11vw, 57px);
+  font-size: clamp(40px,11vw,57px);
 }
 
 .section-header > p:last-child {
@@ -385,56 +342,42 @@ p {
 
 .reasons-grid {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 .reason-card {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 165px;
-  padding: 27px 24px;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-  background-image: url("assets/torn-paper.webp");
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow: 0 8px 18px rgba(110,75,78,.07);
-}
-
-.reason-number,
-.reason-card h3,
-.reason-card p {
-  position: relative;
-  z-index: 1;
+  min-height: 190px;
+  padding: 58px 45px 45px;
+  background: url("assets/torn-paper.webp") center / 100% 100% no-repeat;
 }
 
 .reason-number {
-  display: inline-block;
-  margin-bottom: 8px;
+  display: block;
+  margin-bottom: 7px;
   color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 15px;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 14px;
 }
 
 .reason-card h3 {
   margin: 0 0 9px;
   color: var(--deep-rose);
-  font-size: 25px;
-  font-weight: 600;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 24px;
   line-height: 1.1;
 }
 
 .reason-card p {
   margin: 0;
   color: var(--brown);
-  font-size: 11.5px;
-  line-height: 1.85;
+  font-size: 11px;
+  line-height: 1.7;
 }
 
-/* MEMORY JAR */
+/* MEMORY JAR
+   Use the complete artwork by itself.
+   Do not overlay another Polaroid or label. */
 
 .jar-intro {
   max-width: 410px;
@@ -445,73 +388,39 @@ p {
   text-align: center;
 }
 
-.polaroid-memory {
-  position: relative;
-  width: min(100%, 350px);
-  min-height: 350px;
-  margin: 10px auto 25px;
-}
-
-.polaroid-frame {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
+.jar-artwork {
   width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
+  max-width: 410px;
+  margin: 12px auto 25px;
 }
 
-.jar-illustration {
-  position: absolute;
-  z-index: 1;
-  inset: 8% 10% 13%;
-  display: grid;
-  place-items: center;
-}
-
-.jar-illustration img {
+.jar-artwork img {
+  display: block;
   width: 100%;
-  height: 100%;
-  max-height: none;
+  height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 12px rgba(100,67,72,.12));
-}
-
-.jar-label {
-  position: absolute;
-  z-index: 3;
-  bottom: 14%;
-  left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
-  padding: 7px 13px;
-  border: 1px solid rgba(180,135,119,.3);
-  background: rgba(255,247,239,.94);
-  color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
-  font-size: 19px;
-  white-space: nowrap;
+  filter: drop-shadow(0 8px 12px rgba(100,67,72,.08));
 }
 
 .memory-list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .memory-note {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 14px 15px;
+  padding: 17px 16px;
   border: 1px solid rgba(180,135,119,.2);
   border-radius: 4px 14px;
-  background: rgba(255,250,245,.93);
-  box-shadow: 0 5px 15px rgba(110,75,78,.07);
+  background: rgba(255,250,245,.95);
+  box-shadow: 0 5px 15px rgba(110,75,78,.06);
 }
 
 .memory-note span {
   color: var(--rose);
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .memory-note p {
@@ -522,77 +431,66 @@ p {
 }
 
 .memory-ending {
-  margin: 24px 5px;
+  margin: 25px 5px;
   color: var(--deep-rose);
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond",serif;
   font-size: 21px;
   font-style: italic;
   line-height: 1.5;
   text-align: center;
 }
 
-/* WISHES */
+/* WISHES
+   Text stays within the central blank parchment.
+   Bow and blossom areas remain clear. */
 
 .wishes-grid {
   display: grid;
-  gap: 18px;
+  gap: 22px;
 }
 
 .wish-card {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 170px;
-  padding: 27px 25px;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-  background-image: url("assets/wish-card.webp");
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow: 0 8px 18px rgba(110,75,78,.06);
-}
-
-.wish-card h3,
-.wish-card p,
-.wish-number {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 245px;
+  padding: 65px 54px 48px;
+  background: url("assets/wish-card.webp") center / 100% 100% no-repeat;
 }
 
 .wish-number {
+  margin-bottom: 8px;
   color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 15px;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 13px;
 }
 
 .wish-card h3 {
-  margin: 8px 0 10px;
+  margin: 0 0 10px;
   color: var(--deep-rose);
-  font-size: 24px;
-  line-height: 1.1;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 23px;
+  line-height: 1.08;
 }
 
 .wish-card p {
   margin: 0;
   color: var(--brown);
-  font-size: 11.5px;
-  line-height: 1.9;
+  font-size: 10.5px;
+  line-height: 1.65;
 }
 
-/* NEXT CHAPTER */
+/* CHAPTER BUTTON */
 
 .next-chapter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   margin: 30px 0 12px;
   padding: 15px;
   border: 1px solid rgba(157,98,110,.35);
   border-radius: 30px;
-  background: rgba(255,249,244,.9);
+  background: rgba(255,249,244,.94);
   color: var(--deep-rose);
   font-size: 11px;
   letter-spacing: 1px;
@@ -602,41 +500,33 @@ p {
 /* LETTER */
 
 .letter-paper {
-  position: relative;
-  padding: 30px 22px;
+  padding: 28px 23px;
   border: 1px solid rgba(199,161,107,.4);
   background:
-    linear-gradient(rgba(255,250,243,.91), rgba(255,250,243,.91)),
+    linear-gradient(rgba(255,250,243,.93),rgba(255,250,243,.93)),
     url("assets/paper-texture.webp") center / cover;
-  box-shadow: 0 15px 35px rgba(105,69,73,.12);
+  box-shadow: 0 12px 30px rgba(105,69,73,.1);
 }
 
 .letter-seal {
-  display: flex;
-  justify-content: center;
-  margin: -5px auto 18px;
-}
-
-.letter-seal img {
+  display: block;
   width: 76px;
   height: 76px;
+  margin: 0 auto 20px;
   object-fit: contain;
-  filter: drop-shadow(0 5px 7px rgba(105,69,73,.16));
 }
 
 .letter-paper p {
   margin: 0 0 17px;
   color: #674f50;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond",serif;
   font-size: 17px;
   line-height: 1.75;
-  text-align: left;
 }
 
 .letter-paper .letter-greeting {
-  margin-bottom: 25px;
   color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-size: 31px;
 }
 
@@ -647,7 +537,7 @@ p {
 .letter-signoff {
   margin-top: 30px;
   color: var(--brown);
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond",serif;
   font-size: 18px;
   line-height: 1.6;
   text-align: right;
@@ -655,43 +545,42 @@ p {
 
 .letter-signoff span {
   color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-size: 31px;
 }
 
 /* CLOSING */
 
 .closing-message {
-  padding: 50px 8px 25px;
+  padding: 45px 8px 25px;
   text-align: center;
 }
 
-.closing-message img {
+.closing-ribbon {
   display: block;
-  width: min(70%, 230px);
-  max-height: 145px;
+  width: min(70%,220px);
+  max-height: 130px;
   margin: 0 auto 18px;
   object-fit: contain;
-  filter: drop-shadow(0 7px 9px rgba(105,69,73,.12));
 }
 
 .closing-small {
   color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-size: 25px;
 }
 
 .closing-message h2 {
   margin: 10px 0;
   color: var(--deep-rose);
+  font-family: "Cormorant Garamond",serif;
   font-size: 48px;
   font-weight: 500;
   line-height: .95;
 }
 
 .closing-message h2 em {
-  font-family: "Great Vibes", cursive;
-  font-weight: 400;
+  font-family: "Great Vibes",cursive;
 }
 
 .closing-message > p:not(.closing-small):not(.closing-signature) {
@@ -703,14 +592,16 @@ p {
 .closing-signature {
   margin-top: 25px;
   color: var(--deep-rose);
-  font-family: "Great Vibes", cursive;
+  font-family: "Great Vibes",cursive;
   font-size: 28px;
 }
 
-.closing-message .closing-seal {
-  width: 65px;
-  height: 65px;
-  margin-top: 20px;
+.closing-seal {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 18px auto;
+  object-fit: contain;
 }
 
 .restart-button {
@@ -719,40 +610,52 @@ p {
   padding: 13px 20px;
   border: 1px solid rgba(157,98,110,.35);
   border-radius: 30px;
-  background: rgba(255,249,244,.9);
+  background: rgba(255,249,244,.95);
   color: var(--deep-rose);
   font-size: 11px;
   cursor: pointer;
 }
 
-/* SMALL SCREENS */
+/* RESPONSIVE */
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .screen {
     padding-right: 15px;
     padding-left: 15px;
   }
 
-  .page-blossom {
-    width: 105px;
-    right: -22px;
+  .reason-card {
+    min-height: 205px;
+    padding: 57px 38px 40px;
   }
 
-  .reason-card,
+  .reason-card h3 {
+    font-size: 22px;
+  }
+
+  .reason-card p {
+    font-size: 10.5px;
+  }
+
   .wish-card {
-    padding: 23px 19px;
+    min-height: 230px;
+    padding: 58px 43px 40px;
+  }
+
+  .wish-card h3 {
+    font-size: 21px;
+  }
+
+  .wish-card p {
+    font-size: 10px;
   }
 
   .letter-paper {
-    padding: 25px 17px;
+    padding: 25px 18px;
   }
 
   .letter-paper p {
     font-size: 16px;
-  }
-
-  .polaroid-memory {
-    min-height: 290px;
   }
 }
 
@@ -765,68 +668,4 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-}
-
-
-/* OPENING PAGE VISIBILITY FIX */
-
-.opening {
-  display: none;
-  position: relative;
-  min-height: 100svh;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 22px;
-  overflow: hidden;
-  text-align: center;
-
-  background:
-    linear-gradient(
-      rgba(255, 249, 245, 0.35),
-      rgba(255, 249, 245, 0.35)
-    ),
-    url("assets/paper-texture.webp") center / cover no-repeat;
-}
-
-.opening.active {
-  display: flex !important;
-}
-
-.opening-blossom {
-  display: none !important;
-}
-
-.opening-content {
-  display: block !important;
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 440px;
-  color: #665052;
-}
-
-.opening-title {
-  display: block;
-  color: #9d626e;
-  font-size: clamp(48px, 13vw, 72px);
-  line-height: 0.95;
-  margin: 20px 0;
-}
-
-.opening-description,
-.opening-date,
-.envelope-button {
-  position: relative;
-  z-index: 6;
-}
-
-.envelope-button img {
-  width: min(75%, 270px);
-  max-height: 230px;
-  object-fit: contain;
-}
-
-.opening-date {
-  color: #80616e;
 }
